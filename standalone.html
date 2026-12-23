@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prop Evaluation Simulator</title><style>
+:root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#1b2936;background:#f5f7fa;font-synthesis:none;--ink:#203146;--mute:#586778;--border:#dce3ea;--primary:#176c68;--pass:#176c68;--daily:#c46f31;--overall:#b24754;--pending:#b4c0ce}
+*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid var(--border)}.header-inner{max-width:1220px;margin:auto;padding:16px 24px;display:flex;gap:12px;align-items:center}.mark{display:grid;place-items:center;background:#176c68;color:#fff;border-radius:8px;width:38px;height:38px;font-weight:800;font-size:15px}.subbrand,.header-note{color:var(--mute);font-size:12px}.header-note{margin-left:auto}main{max-width:1220px;margin:auto;padding:34px 24px 44px}.intro{margin-bottom:26px}.intro h1{margin:0 0 8px;font-size:clamp(25px,3vw,35px);letter-spacing:-.045em}.intro p{color:var(--mute);margin:0;max-width:720px;line-height:1.55}.layout{display:grid;grid-template-columns:minmax(265px,320px) minmax(0,1fr);gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}.controls h2{margin:0 0 18px}h2{font-size:18px;letter-spacing:-.02em}h3{margin:0 0 16px;font-size:16px;letter-spacing:-.01em}fieldset{margin:0 0 21px;padding:0;border:0}legend{font-weight:750;font-size:13px;margin-bottom:10px;color:var(--ink);padding:0}label{display:flex;flex-direction:column;gap:6px;margin-bottom:11px;font-size:12px;font-weight:600;color:#485a6c}input,select,textarea{border:1px solid #c8d2dc;background:#fff;border-radius:6px;padding:9px 10px;font-family:inherit;font-size:14px;color:#1c2b3b;width:100%;min-width:0}textarea{resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #176c68;outline-offset:2px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inputs[hidden],[hidden]{display:none!important}button{border:0;border-radius:7px;background:#176c68;color:#fff;font-size:14px;font-weight:700;padding:11px 14px;cursor:pointer}#run{width:100%}button:disabled{cursor:not-allowed;opacity:.55}.outline{background:white;color:#176c68;border:1px solid #bed4d1;white-space:nowrap}#error{font-size:13px;color:#a33342;margin-top:10px;line-height:1.4}.results{display:grid;gap:14px;min-width:0}.result-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}.result-heading h2{margin:0 0 4px}.result-heading p,.hint{margin:0;color:var(--mute);font-size:12px;line-height:1.5}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metrics article{border:1px solid var(--border);border-radius:10px;background:white;padding:14px}.metrics span{display:block;color:var(--mute);font-weight:600;font-size:12px;min-height:32px}.metrics strong{font-size:clamp(20px,2.25vw,28px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.metrics article:first-child strong{color:var(--primary)}.outcome-bar{height:18px;background:#e9edf2;border-radius:5px;overflow:hidden;display:flex}.outcome-bar span{transition:width .18s ease}.pass,#bar-pass{background:var(--pass)}.daily,#bar-daily{background:var(--daily)}.overall,#bar-overall{background:var(--overall)}.unfinished,#bar-unfinished{background:var(--pending)}.phase2{background:#7c48b3}.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;color:#465769;font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--border)}dt{color:var(--mute);font-size:12px}dd{margin:4px 0 0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid var(--border)}th{font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:#536477}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}.table-scroll+.hint{margin-top:8px}canvas{display:block;width:100%;height:auto;margin-top:10px}.assumptions ul{padding-left:18px;margin:0;color:#465769;font-size:13px;line-height:1.6}.assumptions li+li{margin-top:7px}footer{max-width:1220px;padding:0 24px 24px;margin:auto;color:#596979;font-size:12px}@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:690px){main{padding:24px 15px}.header-inner{padding:14px 15px}.header-note{display:none}.layout{grid-template-columns:1fr}.panel{padding:16px}.metrics span{min-height:0}.metrics strong{font-size:24px}}
+
+</style></head>
+<body>
+<header><div class="header-inner"><span class="mark">PE</span><div><strong>Prop Evaluation Simulator</strong><div class="subbrand">Open-source scenario research</div></div><span class="header-note">Offline · synthetic inputs</span></div></header>
+<main>
+  <section class="intro"><h1>Explore evaluation outcomes</h1><p>Estimate the probability of passing a hypothetical two-phase trading evaluation with configurable risk, drawdown rules and trading returns.</p></section>
+  <div class="layout">
+    <aside class="panel controls"><h2>Simulation settings</h2><form id="settings">
+      <fieldset><legend>Evaluation rules</legend>
+      <label>Starting equity (USD)<input name="capital" type="number" min="1" step="any" required></label>
+      <div class="inputs"><label>Phase 1 target (%)<input name="phase1TargetPct" type="number" min=".01" step="any" required></label><label>Phase 2 target (%)<input name="phase2TargetPct" type="number" min=".01" step="any" required></label></div>
+      <div class="inputs"><label>Daily loss limit (%)<input name="dailyLossPct" type="number" min=".01" max="99" step="any" required></label><label>Overall loss limit (%)<input name="totalLossPct" type="number" min=".01" max="99" step="any" required></label></div>
+      <label>Min. trading days per phase<input name="minTradingDays" type="number" min="1" max="365" required></label>
+      </fieldset>
+      <fieldset><legend>Trading assumptions</legend>
+      <label>Risk sizing<select name="riskMode"><option value="fixed">Fixed dollar risk</option><option value="percent">Percentage of current equity</option></select></label>
+      <label><span id="risk-label">Risk per trade (USD)</span><input name="risk" type="number" min=".01" step="any" required></label>
+      <label>Return model<select name="mode"><option value="binary">Independent win / loss</option><option value="bootstrap">Resample supplied trade returns</option></select></label>
+      <div id="binary-controls" class="inputs"><label>Win rate (%)<input name="winRate" type="number" min="0" max="100" step="any" required></label><label>Reward / risk<input name="rewardRisk" type="number" min=".01" step="any" required></label></div>
+      <div id="bootstrap-controls" hidden><label>Gross returns in R<textarea name="returns" rows="4" placeholder="-1, 2, -1, 0.5, 1, -1" required></textarea></label><p class="hint">Separate values by spaces or commas. Enter gross R; costs are subtracted separately.</p></div>
+      <div class="inputs"><label>Cost per trade (R)<input name="costR" type="number" min="0" step="any" required></label><label>Trades per day<input name="tradesPerDay" type="number" min="1" max="100" required></label></div>
+      </fieldset>
+      <fieldset><legend>Reproducibility</legend><div class="inputs"><label>Trading days<input name="days" type="number" min="1" max="365" required></label><label>Trials<input name="trials" type="number" min="1" max="20000" required></label></div><label>Random seed<input name="seed" type="number" min="0" max="4294967295" required></label></fieldset>
+      <button id="run" type="submit">Run simulation</button><div id="error" role="alert"></div>
+    </form></aside>
+    <section class="results" aria-label="Simulation results">
+      <div class="result-heading"><div><h2>Simulation results</h2><p id="summary" aria-live="polite">Preparing simulation…</p></div><button class="outline" id="export" disabled>Export CSV</button></div>
+      <div class="metrics">
+        <article><span>Both phases passed</span><strong id="pass-metric">—</strong></article><article><span>Failed evaluation</span><strong id="fail-metric">—</strong></article><article><span>Unfinished</span><strong id="pending-metric">—</strong></article><article><span>Median time to pass</span><strong id="time-metric">—</strong></article>
+      </div>
+      <article class="panel"><h3>Outcomes at the final horizon</h3><div id="outcome-bar" role="img" class="outcome-bar"><span id="bar-pass"></span><span id="bar-daily"></span><span id="bar-overall"></span><span id="bar-unfinished"></span></div><div class="legend"><span><i class="pass"></i>Passed</span><span><i class="daily"></i>Daily loss</span><span><i class="overall"></i>Overall loss</span><span><i class="unfinished"></i>Unfinished</span></div>
+      <dl class="detail-grid"><div><dt>Phase 1 completed</dt><dd id="phase1">—</dd></div><div><dt>Daily loss failures</dt><dd id="daily-fails">—</dd></div><div><dt>Overall loss failures</dt><dd id="overall-fails">—</dd></div><div><dt>Mean maximum drawdown / initial equity</dt><dd id="drawdown">—</dd></div></dl></article>
+      <article class="panel"><h3>Passing probability by trading day</h3><div class="table-scroll"><table><thead><tr><th>Day</th><th>Passed %</th><th>Passed</th><th>Failed</th><th>Unfinished</th><th>95% interval</th></tr></thead><tbody id="horizon-body"></tbody></table></div><p class="hint">The Wilson interval reflects finite Monte Carlo sampling uncertainty for the chosen assumptions.</p></article>
+      <article class="panel"><h3>Illustrative equity path</h3><p class="hint" id="example-status"></p><canvas id="path" width="790" height="270" role="img">The example path is displayed here.</canvas><div class="legend"><span><i class="pass"></i>Phase 1</span><span><i class="phase2"></i>Phase 2 (new balance)</span></div><p class="hint">Horizontal axis shows trading days. Daily observations contain closed-trade equity.</p></article>
+      <article class="panel assumptions"><h3>Model assumptions</h3><ul><li>Each phase starts with the same initial balance. The overall limit is fixed against this amount and the daily loss allowance is measured from the start of each trading day.</li><li>Trades are sequential and evaluated at close only. No overlapping positions, intratrade floating equity, gaps, time zones or trailing drawdown are modeled.</li><li>Trade returns are independent draws. Costs are specified in risk units. Calendar days and trading days differ.</li><li>These are simulated scenarios. They do not establish a real trader's performance, firm eligibility or expected payouts.</li></ul></article>
+    </section>
+  </div>
+</main><footer>Free, local simulation. No accounts, external services or real trading data required.</footer><script type="module">
+// All inputs describe hypothetical evaluation rules. Money is stored in cents.
+const DEFAULTS = Object.freeze({
+  capital: 5000, dailyLossPct: 5, totalLossPct: 10,
+  phase1TargetPct: 8, phase2TargetPct: 5, minTradingDays: 3,
+  risk: 10, riskMode: "fixed", winRate: 45, rewardRisk: 2, costR: 0.05,
+  tradesPerDay: 3, days: 90, trials: 3000, seed: 2401,
+  mode: "binary", returns: []
+});
+function number(value, name, min, max, integer = false) {
+  if (!Number.isFinite(value) || value < min || value > max ||
+      (integer && !Number.isInteger(value))) {
+    throw new RangeError(name + " must be " + (integer ? "an integer " : "") + "between " + min + " and " + max);
+  }
+  return value;
+}
+function validate(input = {}) {
+  const c = { ...DEFAULTS, ...input };
+  number(c.capital, "Starting equity", 1, 1e8);
+  number(c.dailyLossPct, "Daily loss limit (%)", 0.01, 99);
+  number(c.totalLossPct, "Overall loss limit (%)", 0.01, 99);
+  number(c.phase1TargetPct, "Phase 1 target (%)", 0.01, 200);
+  number(c.phase2TargetPct, "Phase 2 target (%)", 0.01, 200);
+  number(c.minTradingDays, "Minimum trading days", 1, 365, true);
+  if (!["fixed", "percent"].includes(c.riskMode)) throw new RangeError("Unknown risk mode");
+  number(c.risk, c.riskMode === "fixed" ? "Risk ($)" : "Risk (%)", 0.01, c.riskMode === "fixed" ? 1e8 : 100);
+  number(c.winRate, "Win rate (%)", 0, 100);
+  number(c.rewardRisk, "Reward / risk", 0.01, 100);
+  number(c.costR, "Round-trip cost (R)", 0, 10);
+  number(c.tradesPerDay, "Trades per day", 1, 100, true);
+  number(c.days, "Simulation trading days", 1, 365, true);
+  number(c.trials, "Monte Carlo trials", 1, 20000, true);
+  number(c.seed, "Random seed", 0, 4294967295, true);
+  if (c.trials * c.days * c.tradesPerDay > 15_000_000) throw new RangeError("Limit the simulation to 15 million possible trade draws");
+  if (!["binary", "bootstrap"].includes(c.mode)) throw new RangeError("Unknown return mode");
+  if (c.mode === "bootstrap" && (!Array.isArray(c.returns) || c.returns.length < 2 || c.returns.length > 100000 ||
+      c.returns.some(v => !Number.isFinite(v) || v < -100 || v > 100))) {
+    throw new RangeError("Provide 2–100,000 finite gross returns in R from -100 to 100");
+  }
+  if ([c.dailyLossPct, c.totalLossPct, c.phase1TargetPct, c.phase2TargetPct].some(p => Math.round(Math.round(c.capital * 100) * p / 100) < 1)) {
+    throw new RangeError("Loss allowances and profit targets must each be at least one cent");
+  }
+  return c;
+}
+function parseReturns(value) {
+  const s = String(value).trim();
+  if (!s) return [];
+  return s.split(/[\s,]+/).filter(Boolean).map(Number);
+}
+// Mulberry32, a reproducible non-cryptographic pseudorandom generator.
+function seededRandom(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function drawReturn(c, random) {
+  return c.mode === "bootstrap"
+    ? c.returns[Math.floor(random() * c.returns.length)]
+    : (random() < c.winRate / 100 ? c.rewardRisk : -1);
+}
+const cents = dollars => Math.round(dollars * 100);
+const pctCents = (amount, percent) => Math.round(amount * percent / 100);
+function simulateValidated(c, random, trace) {
+  const initial = cents(c.capital);
+  const target = [c.phase1TargetPct, c.phase2TargetPct].map(p => initial + pctCents(initial, p));
+  const floor = initial - pctCents(initial, c.totalLossPct);
+  const dailyAllowance = pctCents(initial, c.dailyLossPct);
+  let phase = 1, equity = initial, phaseDays = 0, trades = 0, peak = initial, maxDrawdown = 0;
+  let phase1Day = null;
+  const history = trace ? [{ day: 0, phase: 1, equity: initial / 100 }] : null;
+  function result(status, day) {
+    return {status, day, phase, phase1Day, trades, maxDrawdownPct: 100 * maxDrawdown / initial, history};
+  }
+  for (let day = 1; day <= c.days; day++) {
+    phaseDays++;
+    const dayFloor = equity - dailyAllowance;
+    for (let trade = 0; trade < c.tradesPerDay; trade++) {
+      const riskCents = c.riskMode === "fixed" ? cents(c.risk) : pctCents(equity, c.risk);
+      if (riskCents < 1) throw new RangeError("Risk amount rounds below one cent");
+      const net = Math.round(riskCents * (drawReturn(c, random) - c.costR));
+      if (!Number.isSafeInteger(net) || !Number.isSafeInteger(equity + net)) throw new RangeError("Equity exceeds the simulator's exact money range");
+      equity += net;
+      trades++;
+      peak = Math.max(peak, equity);
+      maxDrawdown = Math.max(maxDrawdown, peak - equity);
+      if (equity <= floor || equity <= dayFloor) {
+        history?.push({day, phase, equity: equity / 100});
+        return result(equity <= floor ? "overall_loss" : "daily_loss", day);
+      }
+      if (equity >= target[phase - 1] && phaseDays >= c.minTradingDays) {
+        history?.push({day, phase, equity: equity / 100});
+        if (phase === 2) return result("passed", day);
+        phase1Day = day;
+        phase = 2; phaseDays = 0; equity = initial; peak = initial;
+        break; // The next phase starts at the beginning of the next trading day.
+      }
+      if (trade === c.tradesPerDay - 1) history?.push({day, phase, equity: equity / 100});
+    }
+  }
+  return result("unfinished", c.days);
+}
+function simulateTrial(input, random, trace = false) {
+  const c = validate(input);
+  return simulateValidated(c, random ?? seededRandom(c.seed), trace);
+}
+function wilson(successes, total) {
+  if (!Number.isInteger(total) || !Number.isInteger(successes) || total <= 0 || successes < 0 || successes > total) throw new RangeError("Invalid counts");
+  const z = 1.959963984540054, p = successes / total, zz = z * z;
+  const center = (p + zz / (2 * total)) / (1 + zz / total);
+  const spread = z * Math.sqrt(p * (1 - p) / total + zz / (4 * total * total)) / (1 + zz / total);
+  return [Math.max(0, center - spread), Math.min(1, center + spread)];
+}
+function simulate(input = {}) {
+  const c = validate(input);
+  const random = seededRandom(c.seed);
+  const counts = {passed: 0, daily_loss: 0, overall_loss: 0, unfinished: 0};
+  const completed = [];
+  let phase1Passed = 0, drawdownSum = 0, example = null;
+  const days = [...new Set([30, 60, 90, c.days].filter(d => d <= c.days))].sort((a,b) => a-b);
+  const horizonCounts = Object.fromEntries(days.map(d => [d, {passed:0, failed:0}]));
+  for (let i = 0; i < c.trials; i++) {
+    const r = simulateValidated(c, random, i === 0);
+    counts[r.status]++;
+    if (r.phase1Day !== null) phase1Passed++;
+    drawdownSum += r.maxDrawdownPct;
+    if (i === 0) example = r;
+    if (r.status === "passed") completed.push(r.day);
+    for (const horizon of days) {
+      if (r.day <= horizon) {
+        if (r.status === "passed") horizonCounts[horizon].passed++;
+        else if (r.status !== "unfinished") horizonCounts[horizon].failed++;
+      }
+    }
+  }
+  completed.sort((a,b) => a-b);
+  const n = completed.length;
+  const medianPassDays = n === 0 ? null : (completed[Math.floor((n - 1) / 2)] + completed[Math.floor(n / 2)]) / 2;
+  return {
+    config: c, counts, phase1Passed, medianPassDays, meanMaxDrawdownPct: drawdownSum / c.trials, example,
+    horizons: days.map(day => {
+      const {passed, failed} = horizonCounts[day];
+      return {day, passed, failed, unfinished: c.trials - passed - failed,
+        passProbability: passed / c.trials, interval: wilson(passed, c.trials)};
+    })
+  };
+}
+function summaryCsv(result) {
+  const head = "trading_days,passed,failed,unfinished,pass_probability,wilson_95_lower,wilson_95_upper";
+  const rows = result.horizons.map(r => [r.day,r.passed,r.failed,r.unfinished,r.passProbability,...r.interval].join(","));
+  return [head,...rows].join("\n") + "\n";
+}
+
+const form = document.querySelector("#settings"), byId = id => document.getElementById(id);
+const pct = x => (100*x).toFixed(1) + "%";
+const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+let lastResult = null;
+for (const [key, value] of Object.entries(DEFAULTS)) {
+  if (key !== "returns" && form.elements[key]) form.elements[key].value = value;
+}
+function toggleMode() {
+  const bootstrap = form.elements.mode.value === "bootstrap";
+  byId("bootstrap-controls").hidden = !bootstrap;
+  byId("binary-controls").hidden = bootstrap;
+  for (const key of ["winRate", "rewardRisk"]) form.elements[key].disabled = bootstrap;
+  form.elements.returns.disabled = !bootstrap;
+  byId("risk-label").textContent = form.elements.riskMode.value === "fixed" ? "Risk per trade (USD)" : "Risk per trade (% equity)";
+}
+form.addEventListener("change", toggleMode);
+toggleMode();
+function drawPath(result) {
+  const canvas = byId("path");
+  const ctx = canvas.getContext("2d");
+  const points = result.example.history;
+  const w = canvas.width, h = canvas.height;
+  const p = {l:84,r:15,t:24,b:34};
+  ctx.clearRect(0,0,w,h);
+  const vals = points.map(x => x.equity);
+  vals.push(result.config.capital);
+  const min = Math.min(...vals), max = Math.max(...vals), pad = Math.max((max-min)*.12, 2);
+  const lo = min-pad, hi = max+pad;
+  const sx = d => p.l + d / Math.max(1,result.config.days) * (w-p.l-p.r);
+  const sy = v => p.t + (hi-v)/(hi-lo)*(h-p.t-p.b);
+  ctx.font = "13px system-ui"; ctx.textAlign="right";
+  for(let i=0;i<5;i++){
+    const val=lo+i*(hi-lo)/4, y=sy(val);
+    ctx.strokeStyle="#d9e0e8"; ctx.beginPath(); ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();
+    ctx.fillStyle="#536477";ctx.fillText(usd.format(val),p.l-8,y+4);
+  }
+  ctx.textAlign="center";
+  for (let i=0;i<=3;i++){
+    const d=Math.round(i*result.config.days/3);ctx.fillText(String(d),sx(d),h-10);
+  }
+  const colors=["#176c68","#7c48b3"];
+  for (let phase=1;phase<=2;phase++){
+    const segment=points.filter(v=>v.phase===phase);
+    if (phase === 2 && segment.length) segment.unshift({day: result.example.phase1Day, equity: result.config.capital});
+    if(!segment.length) continue;
+    ctx.strokeStyle=colors[phase-1];ctx.fillStyle=colors[phase-1];ctx.lineWidth=3;ctx.beginPath();
+    segment.forEach((v,i)=>i?ctx.lineTo(sx(v.day),sy(v.equity)):ctx.moveTo(sx(v.day),sy(v.equity)));
+    ctx.stroke();
+    segment.forEach(v=>{ctx.beginPath();ctx.arc(sx(v.day),sy(v.equity),2.4,0,Math.PI*2);ctx.fill();});
+  }
+  canvas.setAttribute("aria-label", "Illustrative first trial, " + result.example.status + " at trading day " + result.example.day + ". Separated phase equity series.");
+}
+function render(r) {
+  const n = r.config.trials, count = r.counts;
+  byId("pass-metric").textContent = pct(count.passed / n);
+  byId("fail-metric").textContent = pct((count.daily_loss + count.overall_loss) / n);
+  byId("pending-metric").textContent = pct(count.unfinished / n);
+  byId("time-metric").textContent = r.medianPassDays === null ? "—" : r.medianPassDays + " days";
+  byId("summary").textContent = n.toLocaleString() + " trials · " + r.config.days + " trading days · seed " + r.config.seed;
+  byId("phase1").textContent = pct(r.phase1Passed / n);
+  byId("daily-fails").textContent = count.daily_loss.toLocaleString();
+  byId("overall-fails").textContent = count.overall_loss.toLocaleString();
+  byId("drawdown").textContent = r.meanMaxDrawdownPct.toFixed(2) + "%";
+  for (const [key, cls] of [["passed","pass"],["daily_loss","daily"],["overall_loss","overall"],["unfinished","unfinished"]]) {
+    const segment = byId("bar-"+cls);segment.style.width = pct(count[key]/n);
+    segment.title = key + ": " + pct(count[key]/n);
+  }
+  byId("outcome-bar").setAttribute("aria-label", Object.entries(count).map(([k,v])=>k+" "+v).join(", "));
+  const rows = byId("horizon-body");
+  rows.replaceChildren();
+  for (const h of r.horizons) {
+    const tr = document.createElement("tr");
+    for(const v of [h.day, pct(h.passProbability), h.passed, h.failed, h.unfinished, pct(h.interval[0])+" – "+pct(h.interval[1])]){
+      const td=document.createElement("td"); td.textContent=v;tr.append(td);
+    }
+    rows.append(tr);
+  }
+  drawPath(r);
+  byId("example-status").textContent = "First trial: " + r.example.status.replaceAll("_"," ") + " at trading day " + r.example.day;
+}
+function run() {
+  byId("error").textContent = ""; byId("run").disabled = true; byId("run").textContent = "Running…";
+  setTimeout(()=>{
+    try {
+      const config = {};
+      for(const [key, defaultValue] of Object.entries(DEFAULTS)) {
+        const field = form.elements[key];
+        if(!field) continue;
+        config[key] = key === "returns" ? parseReturns(field.value) : typeof defaultValue === "number" ? field.valueAsNumber : field.value;
+      }
+      const r = simulate(config);
+      render(r); lastResult = r; byId("export").disabled = false;
+    } catch (err) {
+      byId("error").textContent = err.message; byId("summary").textContent = lastResult ? "Latest run failed; previous result shown" : "No successful simulation"; lastResult = null; byId("export").disabled = true;
+    } finally { byId("run").disabled = false; byId("run").textContent = "Run simulation"; }
+  }, 20);
+}
+form.addEventListener("submit", evt => {evt.preventDefault(); run();});
+byId("export").addEventListener("click",()=>{
+  if(!lastResult) return;
+  const url=URL.createObjectURL(new Blob([summaryCsv(lastResult)],{type:"text/csv"}));
+  const anchor=document.createElement("a");anchor.href=url;anchor.download="evaluation-results.csv";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+run();
+
+</script>
+</body></html>

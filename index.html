@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prop Evaluation Simulator</title><link rel="stylesheet" href="./styles.css"></head>
+<body>
+<header><div class="header-inner"><span class="mark">PE</span><div><strong>Prop Evaluation Simulator</strong><div class="subbrand">Open-source scenario research</div></div><span class="header-note">Offline · synthetic inputs</span></div></header>
+<main>
+  <section class="intro"><h1>Explore evaluation outcomes</h1><p>Estimate the probability of passing a hypothetical two-phase trading evaluation with configurable risk, drawdown rules and trading returns.</p></section>
+  <div class="layout">
+    <aside class="panel controls"><h2>Simulation settings</h2><form id="settings">
+      <fieldset><legend>Evaluation rules</legend>
+      <label>Starting equity (USD)<input name="capital" type="number" min="1" step="any" required></label>
+      <div class="inputs"><label>Phase 1 target (%)<input name="phase1TargetPct" type="number" min=".01" step="any" required></label><label>Phase 2 target (%)<input name="phase2TargetPct" type="number" min=".01" step="any" required></label></div>
+      <div class="inputs"><label>Daily loss limit (%)<input name="dailyLossPct" type="number" min=".01" max="99" step="any" required></label><label>Overall loss limit (%)<input name="totalLossPct" type="number" min=".01" max="99" step="any" required></label></div>
+      <label>Min. trading days per phase<input name="minTradingDays" type="number" min="1" max="365" required></label>
+      </fieldset>
+      <fieldset><legend>Trading assumptions</legend>
+      <label>Risk sizing<select name="riskMode"><option value="fixed">Fixed dollar risk</option><option value="percent">Percentage of current equity</option></select></label>
+      <label><span id="risk-label">Risk per trade (USD)</span><input name="risk" type="number" min=".01" step="any" required></label>
+      <label>Return model<select name="mode"><option value="binary">Independent win / loss</option><option value="bootstrap">Resample supplied trade returns</option></select></label>
+      <div id="binary-controls" class="inputs"><label>Win rate (%)<input name="winRate" type="number" min="0" max="100" step="any" required></label><label>Reward / risk<input name="rewardRisk" type="number" min=".01" step="any" required></label></div>
+      <div id="bootstrap-controls" hidden><label>Gross returns in R<textarea name="returns" rows="4" placeholder="-1, 2, -1, 0.5, 1, -1" required></textarea></label><p class="hint">Separate values by spaces or commas. Enter gross R; costs are subtracted separately.</p></div>
+      <div class="inputs"><label>Cost per trade (R)<input name="costR" type="number" min="0" step="any" required></label><label>Trades per day<input name="tradesPerDay" type="number" min="1" max="100" required></label></div>
+      </fieldset>
+      <fieldset><legend>Reproducibility</legend><div class="inputs"><label>Trading days<input name="days" type="number" min="1" max="365" required></label><label>Trials<input name="trials" type="number" min="1" max="20000" required></label></div><label>Random seed<input name="seed" type="number" min="0" max="4294967295" required></label></fieldset>
+      <button id="run" type="submit">Run simulation</button><div id="error" role="alert"></div>
+    </form></aside>
+    <section class="results" aria-label="Simulation results">
+      <div class="result-heading"><div><h2>Simulation results</h2><p id="summary" aria-live="polite">Preparing simulation…</p></div><button class="outline" id="export" disabled>Export CSV</button></div>
+      <div class="metrics">
+        <article><span>Both phases passed</span><strong id="pass-metric">—</strong></article><article><span>Failed evaluation</span><strong id="fail-metric">—</strong></article><article><span>Unfinished</span><strong id="pending-metric">—</strong></article><article><span>Median time to pass</span><strong id="time-metric">—</strong></article>
+      </div>
+      <article class="panel"><h3>Outcomes at the final horizon</h3><div id="outcome-bar" role="img" class="outcome-bar"><span id="bar-pass"></span><span id="bar-daily"></span><span id="bar-overall"></span><span id="bar-unfinished"></span></div><div class="legend"><span><i class="pass"></i>Passed</span><span><i class="daily"></i>Daily loss</span><span><i class="overall"></i>Overall loss</span><span><i class="unfinished"></i>Unfinished</span></div>
+      <dl class="detail-grid"><div><dt>Phase 1 completed</dt><dd id="phase1">—</dd></div><div><dt>Daily loss failures</dt><dd id="daily-fails">—</dd></div><div><dt>Overall loss failures</dt><dd id="overall-fails">—</dd></div><div><dt>Mean maximum drawdown / initial equity</dt><dd id="drawdown">—</dd></div></dl></article>
+      <article class="panel"><h3>Passing probability by trading day</h3><div class="table-scroll"><table><thead><tr><th>Day</th><th>Passed %</th><th>Passed</th><th>Failed</th><th>Unfinished</th><th>95% interval</th></tr></thead><tbody id="horizon-body"></tbody></table></div><p class="hint">The Wilson interval reflects finite Monte Carlo sampling uncertainty for the chosen assumptions.</p></article>
+      <article class="panel"><h3>Illustrative equity path</h3><p class="hint" id="example-status"></p><canvas id="path" width="790" height="270" role="img">The example path is displayed here.</canvas><div class="legend"><span><i class="pass"></i>Phase 1</span><span><i class="phase2"></i>Phase 2 (new balance)</span></div><p class="hint">Horizontal axis shows trading days. Daily observations contain closed-trade equity.</p></article>
+      <article class="panel assumptions"><h3>Model assumptions</h3><ul><li>Each phase starts with the same initial balance. The overall limit is fixed against this amount and the daily loss allowance is measured from the start of each trading day.</li><li>Trades are sequential and evaluated at close only. No overlapping positions, intratrade floating equity, gaps, time zones or trailing drawdown are modeled.</li><li>Trade returns are independent draws. Costs are specified in risk units. Calendar days and trading days differ.</li><li>These are simulated scenarios. They do not establish a real trader's performance, firm eligibility or expected payouts.</li></ul></article>
+    </section>
+  </div>
+</main><footer>Free, local simulation. No accounts, external services or real trading data required.</footer><script type="module" src="./src/app.mjs"></script>
+</body></html>

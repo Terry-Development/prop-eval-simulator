@@ -1,0 +1,15 @@
+{
+  "name": "prop-eval-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline Monte Carlo simulator for hypothetical trading evaluations",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000",
+    "build:standalone": "node tools/build-standalone.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
