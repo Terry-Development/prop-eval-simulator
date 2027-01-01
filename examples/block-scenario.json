@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "0.2.0",
+  "returnSampleIncluded": true,
+  "config": {
+    "capital": 5000,
+    "dailyLossPct": 5,
+    "totalLossPct": 10,
+    "phase1TargetPct": 8,
+    "phase2TargetPct": 5,
+    "minTradingDays": 3,
+    "risk": 10,
+    "riskMode": "fixed",
+    "winRate": 45,
+    "rewardRisk": 2,
+    "costR": 0.05,
+    "tradesPerDay": 3,
+    "days": 90,
+    "trials": 1000,
+    "seed": 2401,
+    "mode": "block",
+    "returns": [
+      2,
+      1,
+      -1,
+      -1,
+      -1,
+      1,
+      2,
+      -1
+    ],
+    "blockLength": 3,
+    "returnBasis": "gross",
+    "overallRule": "fixed",
+    "dailyBasis": "initial"
+  }
+}

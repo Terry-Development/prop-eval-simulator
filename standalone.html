@@ -3,29 +3,49 @@
 :root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#1b2936;background:#f5f7fa;font-synthesis:none;--ink:#203146;--mute:#586778;--border:#dce3ea;--primary:#176c68;--pass:#176c68;--daily:#c46f31;--overall:#b24754;--pending:#b4c0ce}
 *{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid var(--border)}.header-inner{max-width:1220px;margin:auto;padding:16px 24px;display:flex;gap:12px;align-items:center}.mark{display:grid;place-items:center;background:#176c68;color:#fff;border-radius:8px;width:38px;height:38px;font-weight:800;font-size:15px}.subbrand,.header-note{color:var(--mute);font-size:12px}.header-note{margin-left:auto}main{max-width:1220px;margin:auto;padding:34px 24px 44px}.intro{margin-bottom:26px}.intro h1{margin:0 0 8px;font-size:clamp(25px,3vw,35px);letter-spacing:-.045em}.intro p{color:var(--mute);margin:0;max-width:720px;line-height:1.55}.layout{display:grid;grid-template-columns:minmax(265px,320px) minmax(0,1fr);gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}.controls h2{margin:0 0 18px}h2{font-size:18px;letter-spacing:-.02em}h3{margin:0 0 16px;font-size:16px;letter-spacing:-.01em}fieldset{margin:0 0 21px;padding:0;border:0}legend{font-weight:750;font-size:13px;margin-bottom:10px;color:var(--ink);padding:0}label{display:flex;flex-direction:column;gap:6px;margin-bottom:11px;font-size:12px;font-weight:600;color:#485a6c}input,select,textarea{border:1px solid #c8d2dc;background:#fff;border-radius:6px;padding:9px 10px;font-family:inherit;font-size:14px;color:#1c2b3b;width:100%;min-width:0}textarea{resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #176c68;outline-offset:2px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.inputs[hidden],[hidden]{display:none!important}button{border:0;border-radius:7px;background:#176c68;color:#fff;font-size:14px;font-weight:700;padding:11px 14px;cursor:pointer}#run{width:100%}button:disabled{cursor:not-allowed;opacity:.55}.outline{background:white;color:#176c68;border:1px solid #bed4d1;white-space:nowrap}#error{font-size:13px;color:#a33342;margin-top:10px;line-height:1.4}.results{display:grid;gap:14px;min-width:0}.result-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}.result-heading h2{margin:0 0 4px}.result-heading p,.hint{margin:0;color:var(--mute);font-size:12px;line-height:1.5}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metrics article{border:1px solid var(--border);border-radius:10px;background:white;padding:14px}.metrics span{display:block;color:var(--mute);font-weight:600;font-size:12px;min-height:32px}.metrics strong{font-size:clamp(20px,2.25vw,28px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.metrics article:first-child strong{color:var(--primary)}.outcome-bar{height:18px;background:#e9edf2;border-radius:5px;overflow:hidden;display:flex}.outcome-bar span{transition:width .18s ease}.pass,#bar-pass{background:var(--pass)}.daily,#bar-daily{background:var(--daily)}.overall,#bar-overall{background:var(--overall)}.unfinished,#bar-unfinished{background:var(--pending)}.phase2{background:#7c48b3}.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;color:#465769;font-size:12px}.legend span{display:flex;align-items:center;gap:6px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--border)}dt{color:var(--mute);font-size:12px}dd{margin:4px 0 0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:10px 9px;border-bottom:1px solid var(--border)}th{font-size:11px;text-transform:uppercase;letter-spacing:.02em;color:#536477}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border-bottom:0}.table-scroll+.hint{margin-top:8px}canvas{display:block;width:100%;height:auto;margin-top:10px}.assumptions ul{padding-left:18px;margin:0;color:#465769;font-size:13px;line-height:1.6}.assumptions li+li{margin-top:7px}footer{max-width:1220px;padding:0 24px 24px;margin:auto;color:#596979;font-size:12px}@media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:690px){main{padding:24px 15px}.header-inner{padding:14px 15px}.header-note{display:none}.layout{grid-template-columns:1fr}.panel{padding:16px}.metrics span{min-height:0}.metrics strong{font-size:24px}}
 
+/* Release 0.2 controls and keyboard-accessible alternatives. */
+.button-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.button-grid button{flex:1;white-space:normal}.scenario-tools{border-top:1px solid var(--border);padding-top:12px;margin:18px 0 6px}.scenario-tools legend{padding-right:6px}.scenario-tools button{width:100%;margin-top:8px}.checkline{flex-direction:row;align-items:flex-start;font-weight:500}.checkline input{width:auto;flex:none;margin:3px 0 0}.table-scroll:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}details{margin-top:15px;border-top:1px solid var(--border);padding-top:12px}details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink)}details .table-scroll{max-height:320px;margin-top:8px}#notice{margin-top:10px}#sample-preview{margin:7px 0 12px}#comparison-panel .hint{margin:7px 0}footer a{color:var(--primary)}@media(max-width:690px){.result-heading{flex-wrap:wrap}.button-grid button{min-width:120px}}
+
 </style></head>
 <body>
-<header><div class="header-inner"><span class="mark">PE</span><div><strong>Prop Evaluation Simulator</strong><div class="subbrand">Open-source scenario research</div></div><span class="header-note">Offline · synthetic inputs</span></div></header>
+<header><div class="header-inner"><span class="mark">PE</span><div><strong>Prop Evaluation Simulator</strong><div class="subbrand">Open-source scenario research</div></div><span class="header-note">v0.2.0 · Local only</span></div></header>
 <main>
   <section class="intro"><h1>Explore evaluation outcomes</h1><p>Estimate the probability of passing a hypothetical two-phase trading evaluation with configurable risk, drawdown rules and trading returns.</p></section>
   <div class="layout">
     <aside class="panel controls"><h2>Simulation settings</h2><form id="settings">
       <fieldset><legend>Evaluation rules</legend>
-      <label>Starting equity (USD)<input name="capital" type="number" min="1" step="any" required></label>
-      <div class="inputs"><label>Phase 1 target (%)<input name="phase1TargetPct" type="number" min=".01" step="any" required></label><label>Phase 2 target (%)<input name="phase2TargetPct" type="number" min=".01" step="any" required></label></div>
+      <label>Starting equity (USD)<input name="capital" type="number" min="1" max="100000000" step="any" required></label>
+      <div class="inputs"><label>Phase 1 target (%)<input name="phase1TargetPct" type="number" min=".01" max="200" step="any" required></label><label>Phase 2 target (%)<input name="phase2TargetPct" type="number" min=".01" max="200" step="any" required></label></div>
       <div class="inputs"><label>Daily loss limit (%)<input name="dailyLossPct" type="number" min=".01" max="99" step="any" required></label><label>Overall loss limit (%)<input name="totalLossPct" type="number" min=".01" max="99" step="any" required></label></div>
+      <label>Overall loss floor<select name="overallRule"><option value="fixed">Fixed against phase starting equity</option><option value="trailing">Trail highest closed equity</option></select></label>
+      <label>Daily loss allowance base<select name="dailyBasis"><option value="initial">Phase starting equity</option><option value="dayOpen">Each day’s opening equity</option></select></label>
       <label>Min. trading days per phase<input name="minTradingDays" type="number" min="1" max="365" required></label>
       </fieldset>
       <fieldset><legend>Trading assumptions</legend>
       <label>Risk sizing<select name="riskMode"><option value="fixed">Fixed dollar risk</option><option value="percent">Percentage of current equity</option></select></label>
       <label><span id="risk-label">Risk per trade (USD)</span><input name="risk" type="number" min=".01" step="any" required></label>
-      <label>Return model<select name="mode"><option value="binary">Independent win / loss</option><option value="bootstrap">Resample supplied trade returns</option></select></label>
-      <div id="binary-controls" class="inputs"><label>Win rate (%)<input name="winRate" type="number" min="0" max="100" step="any" required></label><label>Reward / risk<input name="rewardRisk" type="number" min=".01" step="any" required></label></div>
-      <div id="bootstrap-controls" hidden><label>Gross returns in R<textarea name="returns" rows="4" placeholder="-1, 2, -1, 0.5, 1, -1" required></textarea></label><p class="hint">Separate values by spaces or commas. Enter gross R; costs are subtracted separately.</p></div>
-      <div class="inputs"><label>Cost per trade (R)<input name="costR" type="number" min="0" step="any" required></label><label>Trades per day<input name="tradesPerDay" type="number" min="1" max="100" required></label></div>
+      <label>Return model<select name="mode"><option value="binary">Independent win / loss</option><option value="bootstrap">Independent resampling (IID)</option><option value="block">Circular block bootstrap</option></select></label>
+      <div id="binary-controls" class="inputs"><label>Win rate (%)<input name="winRate" type="number" min="0" max="100" step="any" required></label><label>Reward / risk<input name="rewardRisk" type="number" min=".01" max="100" step="any" required></label></div>
+      <div id="bootstrap-controls" hidden>
+        <label>Return basis<select name="returnBasis"><option value="gross">Gross R (subtract cost separately)</option><option value="net">Net R (cost already included)</option></select></label>
+        <label>Ordered trade returns in R<textarea name="returns" rows="4" placeholder="-1, 2, -1, 0.5, 1, -1" required></textarea></label>
+        <div id="block-controls" hidden><label>Block length (trades)<input name="blockLength" type="number" min="1" max="100000" required></label><p class="hint">Preserves local ordering within randomly sampled circular blocks.</p></div>
+        <label>Import local CSV<input id="return-file" type="file" accept=".csv,text/csv"></label>
+        <p class="hint">CSV header must contain exactly one gross_r or net_r column. Files stay on this device. Other columns are ignored.</p>
+        <p id="sample-preview" class="hint" aria-live="polite"></p>
+      </div>
+      <div class="inputs"><label>Cost per trade (R)<input name="costR" type="number" min="0" max="10" step="any" required></label><label>Trades per day<input name="tradesPerDay" type="number" min="1" max="100" required></label></div>
       </fieldset>
       <fieldset><legend>Reproducibility</legend><div class="inputs"><label>Trading days<input name="days" type="number" min="1" max="365" required></label><label>Trials<input name="trials" type="number" min="1" max="20000" required></label></div><label>Random seed<input name="seed" type="number" min="0" max="4294967295" required></label></fieldset>
-      <button id="run" type="submit">Run simulation</button><div id="error" role="alert"></div>
+      <button id="run" type="submit">Run simulation</button>
+      <div class="button-grid"><button id="compare" type="button" class="outline" hidden>Compare IID / block</button><button id="reset" type="button" class="outline">Reset defaults</button></div>
+      <fieldset class="scenario-tools"><legend>Reproducible scenarios</legend>
+        <label>Import scenario JSON<input id="scenario-file" type="file" accept=".json,application/json"></label>
+        <label class="checkline"><input id="include-returns" type="checkbox"> Include supplied R values in JSON export</label>
+        <p class="hint">Unchecked omits private return data; re-import requires supplying the sample again.</p>
+        <button id="save-scenario" type="button" class="outline">Export scenario JSON</button>
+      </fieldset>
+      <div id="error" role="alert"></div><div id="notice" class="hint" role="status"></div>
     </form></aside>
     <section class="results" aria-label="Simulation results">
       <div class="result-heading"><div><h2>Simulation results</h2><p id="summary" aria-live="polite">Preparing simulation…</p></div><button class="outline" id="export" disabled>Export CSV</button></div>
@@ -34,19 +54,24 @@
       </div>
       <article class="panel"><h3>Outcomes at the final horizon</h3><div id="outcome-bar" role="img" class="outcome-bar"><span id="bar-pass"></span><span id="bar-daily"></span><span id="bar-overall"></span><span id="bar-unfinished"></span></div><div class="legend"><span><i class="pass"></i>Passed</span><span><i class="daily"></i>Daily loss</span><span><i class="overall"></i>Overall loss</span><span><i class="unfinished"></i>Unfinished</span></div>
       <dl class="detail-grid"><div><dt>Phase 1 completed</dt><dd id="phase1">—</dd></div><div><dt>Daily loss failures</dt><dd id="daily-fails">—</dd></div><div><dt>Overall loss failures</dt><dd id="overall-fails">—</dd></div><div><dt>Mean maximum drawdown / initial equity</dt><dd id="drawdown">—</dd></div></dl></article>
-      <article class="panel"><h3>Passing probability by trading day</h3><div class="table-scroll"><table><thead><tr><th>Day</th><th>Passed %</th><th>Passed</th><th>Failed</th><th>Unfinished</th><th>95% interval</th></tr></thead><tbody id="horizon-body"></tbody></table></div><p class="hint">The Wilson interval reflects finite Monte Carlo sampling uncertainty for the chosen assumptions.</p></article>
-      <article class="panel"><h3>Illustrative equity path</h3><p class="hint" id="example-status"></p><canvas id="path" width="790" height="270" role="img">The example path is displayed here.</canvas><div class="legend"><span><i class="pass"></i>Phase 1</span><span><i class="phase2"></i>Phase 2 (new balance)</span></div><p class="hint">Horizontal axis shows trading days. Daily observations contain closed-trade equity.</p></article>
-      <article class="panel assumptions"><h3>Model assumptions</h3><ul><li>Each phase starts with the same initial balance. The overall limit is fixed against this amount and the daily loss allowance is measured from the start of each trading day.</li><li>Trades are sequential and evaluated at close only. No overlapping positions, intratrade floating equity, gaps, time zones or trailing drawdown are modeled.</li><li>Trade returns are independent draws. Costs are specified in risk units. Calendar days and trading days differ.</li><li>These are simulated scenarios. They do not establish a real trader's performance, firm eligibility or expected payouts.</li></ul></article>
+      <article class="panel"><h3>Passing probability by trading day</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Passing probability table"><table><thead><tr><th scope="col">Day</th><th>Passed %</th><th>Passed</th><th>Failed</th><th>Unfinished</th><th>95% interval</th></tr></thead><tbody id="horizon-body"></tbody></table></div><p class="hint">The Wilson interval reflects finite Monte Carlo sampling uncertainty for the chosen assumptions.</p></article>
+      <article class="panel" id="comparison-panel" hidden><h3>Return model comparison</h3><p id="comparison-note" class="hint"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Return model comparison table"><table><thead><tr><th scope="col">Model</th><th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Unfinished</th><th scope="col">95% interval</th></tr></thead><tbody id="comparison-body"></tbody></table></div><p class="hint">Differences reflect changed model assumptions, not an estimated improvement in real trading outcomes.</p></article>
+      <article class="panel"><h3>Illustrative equity path</h3><p class="hint" id="example-status"></p><canvas id="path" width="790" height="270" role="img">The example path is displayed here.</canvas><div class="legend"><span><i class="pass"></i>Phase 1</span><span><i class="phase2"></i>Phase 2 (new balance)</span></div><p class="hint">Horizontal axis shows trading days. Daily observations contain closed-trade equity.</p>
+        <details><summary>Read example equity path as a table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Example closed equity path"><table><thead><tr><th scope="col">Trading day</th><th scope="col">Phase</th><th scope="col">Closed equity (USD)</th></tr></thead><tbody id="path-body"></tbody></table></div></details></article>
+      <article class="panel assumptions"><h3>Model assumptions</h3><ul><li>Each phase starts with the same initial balance. Daily allowance is measured from the day-open balance; its size can be a percentage of initial or day-open equity. The overall floor is fixed or trails the highest closed equity by a fixed initial-equity allowance.</li><li>Trades are sequential and evaluated at close only. No overlapping positions, intratrade floating equity, gaps or time zones are modeled. Trailing loss uses closed equity only.</li><li>Independent and circular-block return models are available. Costs are specified in risk units; net imports already include costs. Calendar days and trading days differ.</li><li>These are simulated scenarios. They do not establish a real trader's performance, firm eligibility or expected payouts.</li></ul></article>
     </section>
   </div>
-</main><footer>Free, local simulation. No accounts, external services or real trading data required.</footer><script type="module">
+</main><footer>Free, local simulation. No accounts, external services or real trading data required. <a href="https://github.com/Terry-Development/prop-eval-simulator">Source and documentation</a> · <a href="https://github.com/Terry-Development/prop-eval-simulator/issues">Report an issue</a></footer><script type="module">
 // All inputs describe hypothetical evaluation rules. Money is stored in cents.
+const ENGINE_VERSION = "0.2.0";
 const DEFAULTS = Object.freeze({
   capital: 5000, dailyLossPct: 5, totalLossPct: 10,
   phase1TargetPct: 8, phase2TargetPct: 5, minTradingDays: 3,
   risk: 10, riskMode: "fixed", winRate: 45, rewardRisk: 2, costR: 0.05,
   tradesPerDay: 3, days: 90, trials: 3000, seed: 2401,
-  mode: "binary", returns: []
+  mode: "binary", returns: [], blockLength: 3, returnBasis: "gross",
+  overallRule: "fixed", dailyBasis: "initial"
 });
 function number(value, name, min, max, integer = false) {
   if (!Number.isFinite(value) || value < min || value > max ||
@@ -55,7 +80,8 @@ function number(value, name, min, max, integer = false) {
   }
   return value;
 }
-function validate(input = {}) {
+function validate(input = {}, {allowMissingReturns = false} = {}) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new TypeError("Configuration must be an object");
   const c = { ...DEFAULTS, ...input };
   number(c.capital, "Starting equity", 1, 1e8);
   number(c.dailyLossPct, "Daily loss limit (%)", 0.01, 99);
@@ -73,20 +99,41 @@ function validate(input = {}) {
   number(c.trials, "Monte Carlo trials", 1, 20000, true);
   number(c.seed, "Random seed", 0, 4294967295, true);
   if (c.trials * c.days * c.tradesPerDay > 15_000_000) throw new RangeError("Limit the simulation to 15 million possible trade draws");
-  if (!["binary", "bootstrap"].includes(c.mode)) throw new RangeError("Unknown return mode");
-  if (c.mode === "bootstrap" && (!Array.isArray(c.returns) || c.returns.length < 2 || c.returns.length > 100000 ||
-      c.returns.some(v => !Number.isFinite(v) || v < -100 || v > 100))) {
-    throw new RangeError("Provide 2–100,000 finite gross returns in R from -100 to 100");
+  if (!["binary", "bootstrap", "block"].includes(c.mode)) throw new RangeError("Unknown return mode");
+  if (!["gross", "net"].includes(c.returnBasis)) throw new RangeError("Unknown return basis");
+  if (!["fixed", "trailing"].includes(c.overallRule)) throw new RangeError("Unknown overall loss rule");
+  if (!["initial", "dayOpen"].includes(c.dailyBasis)) throw new RangeError("Unknown daily allowance basis");
+  number(c.blockLength, "Block length (trades)", 1, 100000, true);
+  if (c.mode === "binary" && c.returnBasis !== "gross") throw new RangeError("Binary return assumptions use gross R");
+  if (c.returnBasis === "net" && c.costR !== 0) throw new RangeError("Net returns already include costs; set extra cost to zero");
+  if (!Array.isArray(c.returns) || c.returns.length > 100000 ||
+      Array.from(c.returns).some(v => !Number.isFinite(v) || v < -100 || v > 100)) {
+    throw new RangeError("Provide finite returns in R from -100 to 100 (maximum 100,000)");
   }
+  if (c.mode !== "binary") {
+    if (!(allowMissingReturns && c.returns.length === 0) && c.returns.length < 2)
+      throw new RangeError("Provide at least two returns in R");
+    if (c.mode === "block" && !(allowMissingReturns && c.returns.length === 0) && c.blockLength > c.returns.length)
+      throw new RangeError("Block length cannot exceed the supplied return sample");
+  }
+  c.returns = [...c.returns];
   if ([c.dailyLossPct, c.totalLossPct, c.phase1TargetPct, c.phase2TargetPct].some(p => Math.round(Math.round(c.capital * 100) * p / 100) < 1)) {
     throw new RangeError("Loss allowances and profit targets must each be at least one cent");
   }
   return c;
 }
+function parseReturnNumber(value) {
+  const s = String(value).trim();
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s))
+    throw new RangeError("Invalid decimal return: " + s.slice(0, 40));
+  return number(Number(s), "Return (R)", -100, 100);
+}
 function parseReturns(value) {
   const s = String(value).trim();
   if (!s) return [];
-  return s.split(/[\s,]+/).filter(Boolean).map(Number);
+  const values = s.split(/[\s,]+/).filter(Boolean);
+  if (values.length > 100000) throw new RangeError("Maximum 100,000 returns");
+  return values.map(parseReturnNumber);
 }
 // Mulberry32, a reproducible non-cryptographic pseudorandom generator.
 function seededRandom(seed) {
@@ -98,18 +145,27 @@ function seededRandom(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-function drawReturn(c, random) {
-  return c.mode === "bootstrap"
-    ? c.returns[Math.floor(random() * c.returns.length)]
-    : (random() < c.winRate / 100 ? c.rewardRisk : -1);
+// Independent binary/iid modes preserve the v0.1.0 RNG sequence exactly.
+// Circular moving blocks restart for each trial and continue across simulated days/phases.
+function createReturnSampler(c, random) {
+  if (c.mode === "binary") return () => random() < c.winRate / 100 ? c.rewardRisk : -1;
+  if (c.mode === "bootstrap") return () => c.returns[Math.floor(random() * c.returns.length)];
+  let next = 0, remaining = 0;
+  return () => {
+    if (!remaining) { next = Math.floor(random() * c.returns.length); remaining = c.blockLength; }
+    const r = c.returns[next];
+    next = (next + 1) % c.returns.length;
+    remaining--;
+    return r;
+  };
 }
 const cents = dollars => Math.round(dollars * 100);
 const pctCents = (amount, percent) => Math.round(amount * percent / 100);
 function simulateValidated(c, random, trace) {
   const initial = cents(c.capital);
   const target = [c.phase1TargetPct, c.phase2TargetPct].map(p => initial + pctCents(initial, p));
-  const floor = initial - pctCents(initial, c.totalLossPct);
-  const dailyAllowance = pctCents(initial, c.dailyLossPct);
+  const overallAllowance = pctCents(initial, c.totalLossPct);
+  const draw = createReturnSampler(c, random);
   let phase = 1, equity = initial, phaseDays = 0, trades = 0, peak = initial, maxDrawdown = 0;
   let phase1Day = null;
   const history = trace ? [{ day: 0, phase: 1, equity: initial / 100 }] : null;
@@ -118,16 +174,19 @@ function simulateValidated(c, random, trace) {
   }
   for (let day = 1; day <= c.days; day++) {
     phaseDays++;
+    const dailyAllowance = pctCents(c.dailyBasis === "dayOpen" ? equity : initial, c.dailyLossPct);
+    if (dailyAllowance < 1) throw new RangeError("Daily allowance rounds below one cent");
     const dayFloor = equity - dailyAllowance;
     for (let trade = 0; trade < c.tradesPerDay; trade++) {
       const riskCents = c.riskMode === "fixed" ? cents(c.risk) : pctCents(equity, c.risk);
       if (riskCents < 1) throw new RangeError("Risk amount rounds below one cent");
-      const net = Math.round(riskCents * (drawReturn(c, random) - c.costR));
+      const net = Math.round(riskCents * (draw() - c.costR));
       if (!Number.isSafeInteger(net) || !Number.isSafeInteger(equity + net)) throw new RangeError("Equity exceeds the simulator's exact money range");
       equity += net;
       trades++;
       peak = Math.max(peak, equity);
       maxDrawdown = Math.max(maxDrawdown, peak - equity);
+      const floor = (c.overallRule === "trailing" ? peak : initial) - overallAllowance;
       if (equity <= floor || equity <= dayFloor) {
         history?.push({day, phase, equity: equity / 100});
         return result(equity <= floor ? "overall_loss" : "daily_loss", day);
@@ -195,32 +254,170 @@ function summaryCsv(result) {
   return [head,...rows].join("\n") + "\n";
 }
 
+
+const SCENARIO_SCHEMA = 1;
+const CONFIG_KEYS = Object.keys(DEFAULTS);
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+// Strict record selection guards against unknown keys and avoids hidden state.
+function scenarioConfig(input, options) {
+  if (!input || typeof input !== "object" || Array.isArray(input))
+    throw new TypeError("Scenario config must be an object");
+  for (const key of Object.keys(input)) {
+    if (!CONFIG_KEYS.includes(key)) throw new RangeError("Unknown scenario field: " + key);
+  }
+  return validate(Object.fromEntries(CONFIG_KEYS.map(k => [k, Object.hasOwn(input,k) ? input[k] : DEFAULTS[k]])), options);
+}
+
+function encodeScenario(input, {includeReturns = false} = {}) {
+  const config = scenarioConfig(input);
+  const sampleNeeded = config.mode !== "binary";
+  const returnSampleIncluded = sampleNeeded && includeReturns;
+  if (!returnSampleIncluded) config.returns = [];
+  return JSON.stringify({schemaVersion: SCENARIO_SCHEMA, engineVersion: ENGINE_VERSION, returnSampleIncluded, config}, null, 2) + "\n";
+}
+
+function decodeScenario(text) {
+  if (typeof text !== "string" || text.length > MAX_FILE_BYTES) throw new RangeError("Scenario file exceeds 5 MiB");
+  let doc;
+  try { doc = JSON.parse(text); } catch { throw new SyntaxError("Invalid scenario JSON"); }
+  if (!doc || typeof doc !== "object" || Array.isArray(doc) || doc.schemaVersion !== SCENARIO_SCHEMA)
+    throw new RangeError("Unsupported scenario schema version");
+  if (doc.engineVersion !== ENGINE_VERSION) throw new RangeError("Scenario engine version differs; use the matching release");
+  if (typeof doc.returnSampleIncluded !== "boolean") throw new RangeError("Scenario must declare whether sample data is included");
+  for (const key of Object.keys(doc)) if (!["schemaVersion","engineVersion","returnSampleIncluded","config"].includes(key))
+    throw new RangeError("Unknown scenario metadata: " + key);
+  if (!doc.config || CONFIG_KEYS.some(k => !Object.hasOwn(doc.config,k)))
+    throw new RangeError("Scenario must include every configuration field");
+  const sampleNeeded = doc.config.mode !== "binary";
+  const missingReturns = sampleNeeded && !doc.returnSampleIncluded;
+  const config = scenarioConfig(doc.config, {allowMissingReturns: missingReturns});
+  if (!sampleNeeded && doc.returnSampleIncluded) throw new RangeError("Binary scenario cannot include a sampled return series");
+  if (!doc.returnSampleIncluded && config.returns.length) throw new RangeError("Scenario declares omitted returns but contains data");
+  return {config, missingReturns};
+}
+
+// Conventional comma-delimited CSV, optional quoted fields, CRLF and UTF-8 BOM.
+// Only the named R column is used; all processing remains on the device.
+function readCsvRows(text) {
+  if (typeof text !== "string" || text.length > MAX_FILE_BYTES) throw new RangeError("CSV exceeds 5 MiB");
+  text = text.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [], field = "", quoted = false, closedQuote = false;
+  const push = () => { row.push(field); field = ""; closedQuote = false; };
+  const endRow = () => {
+    push();
+    if (row.some(x => x.trim() !== "")) rows.push(row);
+    row = [];
+    if (rows.length > 100001) throw new RangeError("Maximum 100,000 data rows");
+  };
+  for (let i = 0; i < text.length; i++) {
+    const x = text[i];
+    if (quoted) {
+      if (x === '"' && text[i+1] === '"') { field += '"'; i++; }
+      else if (x === '"') { quoted = false; closedQuote = true; }
+      else field += x;
+    } else if (x === ',') push();
+    else if (x === '\n' || x === '\r') { if (x === '\r' && text[i+1] === '\n') i++; endRow(); }
+    else if (x === '"' && !field && !closedQuote) quoted = true;
+    else if (closedQuote || x === '"') throw new SyntaxError("Malformed CSV quoting");
+    else field += x;
+  }
+  if (quoted) throw new SyntaxError("Unclosed CSV quote");
+  if (field || row.length || closedQuote) endRow();
+  return rows;
+}
+
+function parseReturnCsv(text) {
+  const [header, ...rows] = readCsvRows(text);
+  if (!header) throw new RangeError("CSV must contain a header and at least two returns");
+  const names = header.map(x => x.trim().toLowerCase());
+  const matched = names.map((name,j)=> ["gross_r","net_r"].includes(name) ? j : -1).filter(j=>j>=0);
+  if (matched.length !== 1) throw new RangeError("CSV must contain exactly one gross_r or net_r column");
+  const column = matched[0], basis = names[column] === "net_r" ? "net" : "gross";
+  if (rows.length < 2) throw new RangeError("CSV must contain at least two returns");
+  const returns = rows.map((row,i)=>{
+    if (row.length !== header.length) throw new RangeError("Inconsistent CSV columns at data row " + (i+1));
+    try { return parseReturnNumber(row[column]); }
+    catch { throw new RangeError("Invalid return at data row " + (i+1)); }
+  });
+  return {returns, basis};
+}
+
 const form = document.querySelector("#settings"), byId = id => document.getElementById(id);
 const pct = x => (100*x).toFixed(1) + "%";
 const usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
-let lastResult = null;
-for (const [key, value] of Object.entries(DEFAULTS)) {
-  if (key !== "returns" && form.elements[key]) form.elements[key].value = value;
+let lastResult = null, busy = false, everRendered = false;
+const modelLabel = {binary:"Independent binary", bootstrap:"Independent resampling", block:"Circular block bootstrap"};
+const error = message => { byId("error").textContent = message; };
+const notice = message => { byId("notice").textContent = message; };
+function applyConfig(config) {
+  for (const [key,value] of Object.entries({...DEFAULTS,...config})) {
+    if (form.elements[key]) form.elements[key].value = key === "returns" ? value.join(", ") : value;
+  }
+  byId("include-returns").checked = false;
+  toggleMode();
+}
+function readConfig() {
+  const config = {};
+  for (const [key,defaultValue] of Object.entries(DEFAULTS)) {
+    const field = form.elements[key];
+    if (!field) continue;
+    config[key] = key === "returns" ? (form.elements.mode.value === "binary" ? [] : parseReturns(field.value)) :
+      typeof defaultValue === "number" ? field.valueAsNumber : field.value;
+  }
+  if (config.mode === "binary") { config.returnBasis = "gross"; config.blockLength=DEFAULTS.blockLength; }
+  else { if(!Number.isFinite(config.winRate))config.winRate=DEFAULTS.winRate; if(!Number.isFinite(config.rewardRisk))config.rewardRisk=DEFAULTS.rewardRisk; }
+  return config;
+}
+function samplePreview() {
+  const node = byId("sample-preview");
+  if (form.elements.mode.value === "binary") { node.textContent = ""; return; }
+  try {
+    const v = parseReturns(form.elements.returns.value);
+    const mean = v.length ? v.reduce((a,b)=>a+b,0)/v.length : 0;
+    node.textContent = v.length ? v.length.toLocaleString()+" returns · mean "+mean.toFixed(3)+" R" : "No returns supplied.";
+  } catch (err) { node.textContent = err.message; }
 }
 function toggleMode() {
-  const bootstrap = form.elements.mode.value === "bootstrap";
-  byId("bootstrap-controls").hidden = !bootstrap;
-  byId("binary-controls").hidden = bootstrap;
-  for (const key of ["winRate", "rewardRisk"]) form.elements[key].disabled = bootstrap;
-  form.elements.returns.disabled = !bootstrap;
+  const sampled = form.elements.mode.value !== "binary";
+  byId("bootstrap-controls").hidden = !sampled;
+  byId("block-controls").hidden = !sampled;
+  byId("binary-controls").hidden = sampled;
+  for (const key of ["winRate", "rewardRisk"]) form.elements[key].disabled = sampled;
+  form.elements.returns.disabled = !sampled;
+  form.elements.blockLength.disabled = !sampled;
+  form.elements.returnBasis.disabled = !sampled;
+  if (!sampled) form.elements.returnBasis.value = "gross";
+  const net = sampled && form.elements.returnBasis.value === "net";
+  if (net) form.elements.costR.value = 0;
+  form.elements.costR.readOnly = net;
+  byId("compare").hidden = !sampled;
   byId("risk-label").textContent = form.elements.riskMode.value === "fixed" ? "Risk per trade (USD)" : "Risk per trade (% equity)";
+  form.elements.risk.max = form.elements.riskMode.value === "fixed" ? 100000000 : 100;
+  samplePreview();
 }
-form.addEventListener("change", toggleMode);
-toggleMode();
+function markStale() {
+  if (lastResult) {
+    byId("summary").textContent = "Settings changed; results below are from the previous run. Run again to update.";
+    lastResult = null; byId("export").disabled = true;
+  }
+  byId("comparison-panel").hidden = true;
+}
+form.addEventListener("input", evt => {
+  if (evt.target.type === "file" || evt.target.id === "include-returns") return;
+  markStale(); if(evt.target.name === "returns") samplePreview();
+});
+form.addEventListener("change", evt => {
+  if (!["scenario-file","return-file","include-returns"].includes(evt.target.id)) { markStale(); toggleMode(); }
+});
+applyConfig(DEFAULTS);
 function drawPath(result) {
-  const canvas = byId("path");
-  const ctx = canvas.getContext("2d");
+  const canvas = byId("path"), ctx = canvas.getContext("2d");
   const points = result.example.history;
-  const w = canvas.width, h = canvas.height;
-  const p = {l:84,r:15,t:24,b:34};
+  const w = canvas.width, h = canvas.height, p = {l:84,r:15,t:24,b:34};
   ctx.clearRect(0,0,w,h);
-  const vals = points.map(x => x.equity);
-  vals.push(result.config.capital);
+  const vals = points.map(x => x.equity); vals.push(result.config.capital);
   const min = Math.min(...vals), max = Math.max(...vals), pad = Math.max((max-min)*.12, 2);
   const lo = min-pad, hi = max+pad;
   const sx = d => p.l + d / Math.max(1,result.config.days) * (w-p.l-p.r);
@@ -232,9 +429,7 @@ function drawPath(result) {
     ctx.fillStyle="#536477";ctx.fillText(usd.format(val),p.l-8,y+4);
   }
   ctx.textAlign="center";
-  for (let i=0;i<=3;i++){
-    const d=Math.round(i*result.config.days/3);ctx.fillText(String(d),sx(d),h-10);
-  }
+  for (const d of new Set([0,1,2,3].map(i=>Math.round(i*result.config.days/3)))) ctx.fillText(String(d),sx(d),h-10);
   const colors=["#176c68","#7c48b3"];
   for (let phase=1;phase<=2;phase++){
     const segment=points.filter(v=>v.phase===phase);
@@ -245,7 +440,12 @@ function drawPath(result) {
     ctx.stroke();
     segment.forEach(v=>{ctx.beginPath();ctx.arc(sx(v.day),sy(v.equity),2.4,0,Math.PI*2);ctx.fill();});
   }
-  canvas.setAttribute("aria-label", "Illustrative first trial, " + result.example.status + " at trading day " + result.example.day + ". Separated phase equity series.");
+  canvas.setAttribute("aria-label", "Illustrative first trial, " + result.example.status + " at trading day " + result.example.day + ". Separated phase equity series. Text table follows.");
+}
+function addRow(container,values) {
+  const tr = document.createElement("tr");
+  for (const value of values) {const td=document.createElement("td");td.textContent=String(value);tr.append(td);}
+  container.append(tr);
 }
 function render(r) {
   const n = r.config.trials, count = r.counts;
@@ -253,7 +453,7 @@ function render(r) {
   byId("fail-metric").textContent = pct((count.daily_loss + count.overall_loss) / n);
   byId("pending-metric").textContent = pct(count.unfinished / n);
   byId("time-metric").textContent = r.medianPassDays === null ? "—" : r.medianPassDays + " days";
-  byId("summary").textContent = n.toLocaleString() + " trials · " + r.config.days + " trading days · seed " + r.config.seed;
+  byId("summary").textContent = n.toLocaleString() + " trials · " + r.config.days + " trading days · seed " + r.config.seed + " · " + modelLabel[r.config.mode];
   byId("phase1").textContent = pct(r.phase1Passed / n);
   byId("daily-fails").textContent = count.daily_loss.toLocaleString();
   byId("overall-fails").textContent = count.overall_loss.toLocaleString();
@@ -263,40 +463,88 @@ function render(r) {
     segment.title = key + ": " + pct(count[key]/n);
   }
   byId("outcome-bar").setAttribute("aria-label", Object.entries(count).map(([k,v])=>k+" "+v).join(", "));
-  const rows = byId("horizon-body");
-  rows.replaceChildren();
-  for (const h of r.horizons) {
-    const tr = document.createElement("tr");
-    for(const v of [h.day, pct(h.passProbability), h.passed, h.failed, h.unfinished, pct(h.interval[0])+" – "+pct(h.interval[1])]){
-      const td=document.createElement("td"); td.textContent=v;tr.append(td);
-    }
-    rows.append(tr);
-  }
+  const rows = byId("horizon-body");rows.replaceChildren();
+  for(const h of r.horizons) addRow(rows,[h.day,pct(h.passProbability),h.passed,h.failed,h.unfinished,pct(h.interval[0])+" – "+pct(h.interval[1])]);
   drawPath(r);
+  const path=byId("path-body");path.replaceChildren();
+  for(const v of r.example.history) {
+    addRow(path,[v.day,v.phase,usd.format(v.equity)]);
+    if (r.example.phase1Day===v.day && v.phase===1) addRow(path,[v.day+" (reset)",2,usd.format(r.config.capital)]);
+  }
   byId("example-status").textContent = "First trial: " + r.example.status.replaceAll("_"," ") + " at trading day " + r.example.day;
 }
-function run() {
-  byId("error").textContent = ""; byId("run").disabled = true; byId("run").textContent = "Running…";
+function lock(value) {
+  busy = value;
+  // Keep editable settings and result exports frozen during a synchronous simulation.
+  for (const field of form.querySelectorAll("input,select,textarea,button")) field.disabled=value;
+  if (!value) toggleMode();
+  byId("run").textContent = value ? "Running…" : "Run simulation";
+  byId("export").disabled = value || !lastResult;
+}
+function run(compare=false) {
+  if(busy) return;
+  error("");notice("");
+  byId("comparison-panel").hidden=true;
+  let config;
+  try { config=validate(readConfig()); if(compare) validate({...config,mode:"block"}); }
+  catch(err) { error(err.message); markStale(); return; }
+  lock(true);
   setTimeout(()=>{
     try {
-      const config = {};
-      for(const [key, defaultValue] of Object.entries(DEFAULTS)) {
-        const field = form.elements[key];
-        if(!field) continue;
-        config[key] = key === "returns" ? parseReturns(field.value) : typeof defaultValue === "number" ? field.valueAsNumber : field.value;
+      const r=simulate(config);
+      render(r);lastResult=r;everRendered=true;
+      if(compare) {
+        if(config.mode==="binary") throw Error("Supply a return sample first");
+        const iid=config.mode==="bootstrap"?r:simulate({...config,mode:"bootstrap"});
+        const blocks=config.mode==="block"?r:simulate({...config,mode:"block"});
+        const body=byId("comparison-body");body.replaceChildren();
+        for(const x of [iid,blocks]) {
+          const h=x.horizons.at(-1);
+          addRow(body,[modelLabel[x.config.mode]+(x.config.mode==="block"?" ("+config.blockLength+")":""),pct(h.passed/config.trials),pct(h.failed/config.trials),pct(h.unfinished/config.trials),pct(h.interval[0])+" – "+pct(h.interval[1])]);
+        }
+        byId("comparison-note").textContent="Same input returns, seed and rules; different sampling assumptions. Each model has "+config.trials.toLocaleString()+" trials.";
+        byId("comparison-panel").hidden=false;
       }
-      const r = simulate(config);
-      render(r); lastResult = r; byId("export").disabled = false;
     } catch (err) {
-      byId("error").textContent = err.message; byId("summary").textContent = lastResult ? "Latest run failed; previous result shown" : "No successful simulation"; lastResult = null; byId("export").disabled = true;
-    } finally { byId("run").disabled = false; byId("run").textContent = "Run simulation"; }
-  }, 20);
+      error(err.message);byId("summary").textContent=everRendered?"Latest run failed; previous result shown":"No successful simulation";
+      lastResult=null;
+    } finally { lock(false); }
+  },20);
 }
-form.addEventListener("submit", evt => {evt.preventDefault(); run();});
-byId("export").addEventListener("click",()=>{
-  if(!lastResult) return;
-  const url=URL.createObjectURL(new Blob([summaryCsv(lastResult)],{type:"text/csv"}));
-  const anchor=document.createElement("a");anchor.href=url;anchor.download="evaluation-results.csv";anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+function download(text,name,type) {
+  const url=URL.createObjectURL(new Blob([text],{type}));
+  const a=document.createElement("a");a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function readLocal(file) {
+  if(file.size>5*1024*1024) throw Error("Maximum file size is 5 MiB");
+  return file.text();
+}
+form.addEventListener("submit",evt=>{evt.preventDefault();run();});
+byId("compare").addEventListener("click",()=>run(true));
+byId("reset").addEventListener("click",()=>{markStale();applyConfig(DEFAULTS);run();});
+byId("export").addEventListener("click",()=>{if(lastResult)download(summaryCsv(lastResult),"evaluation-results.csv","text/csv");});
+byId("save-scenario").addEventListener("click",()=>{
+  try {error("");download(encodeScenario(readConfig(),{includeReturns:byId("include-returns").checked}),"evaluation-scenario-v1.json","application/json");notice("Scenario exported from current settings. Supplied returns are included only if explicitly selected.");}
+  catch(err){error(err.message);}
+});
+byId("scenario-file").addEventListener("change",async evt=>{
+  const file=evt.target.files[0]; if(!file||busy)return;
+  try{
+    error("");const {config,missingReturns}=decodeScenario(await readLocal(file));
+    markStale();applyConfig(config);
+    notice(missingReturns?"Scenario loaded without private returns. Supply the same ordered sample before running.":"Scenario loaded. Select Run simulation to reproduce the results.");
+  }catch(err){error(err.message);}
+  finally{evt.target.value="";}
+});
+byId("return-file").addEventListener("change",async evt=>{
+  const file=evt.target.files[0];if(!file||busy)return;
+  try{
+    error("");const {returns,basis}=parseReturnCsv(await readLocal(file));
+    markStale();form.elements.returns.value=returns.join(", ");form.elements.returnBasis.value=basis;toggleMode();
+    notice(returns.length.toLocaleString()+" "+basis+" R values loaded locally"+(basis==="net"?"; extra cost set to zero.":"."));
+  }catch(err){error(err.message);}
+  finally{evt.target.value="";}
 });
 run();
 

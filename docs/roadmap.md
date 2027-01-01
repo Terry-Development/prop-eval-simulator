@@ -1,16 +1,21 @@
 # Roadmap
 
-Features below are candidates for genuine software development. Discuss design and scope before implementation.
+## Implemented in 0.2.0 candidate
+
+- #1 Versioned scenario JSON, sample omission by default, full reproducibility with an identical return sample.
+- #2 Accessible text table for illustrative path and keyboard-scrollable tables.
+- #3 Circular moving-block model, block length validation, IID parity at size one.
+- Fixed or close-based trailing overall loss floor; initial or day-open daily allowance basis; local CSV return import; comparison; CLI; independent synthetic ledger tests.
+
+## Future — prioritize actual user needs
 
 | Improvement | Desired outcome |
 | --- | --- |
-| Model a configurable trailing overall loss floor | Add an explicit rule mode, formally define when the floor trails and test equality and phase resets. |
-| Add intraday equity mark simulation | Accept documented synthetic mark sequences and evaluate losses before trade close, with regression cases. |
-| Support block bootstrap | Add a block-length option to preserve short-range dependence. Test boundary handling, reproducibility and block lengths. |
-| Variable trade count | Model per-day trade counts with a supplied probability distribution and explicit zero-trade days. Verify minimum trading-day semantics. |
-| Add reproducible JSON configuration import/export | Design a schema version and strict validation. Round-trip test exported inputs and reproduce results with the same seed. |
-| Improve cancellation and computation responsiveness | Run simulations in a local web worker. Preserve seed parity and report progress and cancellation. |
-| Accessible visual summaries | Provide a screen-reader-readable version of the equity path, meaningful labels and keyboard navigation tests. |
-| Independent reference implementation | Build a small reference engine with deterministic fixtures to check target and loss-floor sequencing across corner cases. |
-| Model uncertainty sensitivity | Compare alternative model assumptions across a user-selected grid and distinguish scenario differences from Monte Carlo noise. |
-| Calendar-aware simulation | Define trading days from a user-provided calendar, handle holidays without network access and test non-trading days. |
+| Intratrade equity marks | Require dated/ordered mark sequences and test loss before close; never assume unavailable floating equity. |
+| Variable trade count | Support zero-trade days with explicit minimum-trading-day semantics. |
+| Web worker / responsiveness | Keep seed parity while supporting progress and cancellation. |
+| Sensitivity grid | Explore user-selected assumption ranges and distinguish Monte Carlo error from model uncertainty. |
+| Calendar-aware simulation | Use a user-provided calendar and documented reset semantics. |
+| Downstream integration | Stable reusable engine interface; consider registry publication only when an actual integration needs it. |
+
+Use the existing issues and discuss major changes with maintainers. Do not open duplicate issues or manufacture activity.
